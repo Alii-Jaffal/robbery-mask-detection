@@ -10,18 +10,29 @@ The dataset comes from Roboflow, and I fine-tuned a pretrained YOLOv11s model to
 
 ---
 
+## Example Predictions
+
+Here are a couple of example predictions from the model:
+
+![Example 1](examples/example1.jpg)
+![Example 2](examples/example2.jpg)
+
+
+---
+
 ## Dataset
 
 The dataset is **not included** here because it is large, but you can get it from Roboflow.
 
-
 After downloading, make sure your dataset is structured like this:
+
 
 robbery-mask-dataset/
 ├── train/
 ├── valid/
 ├── test/
 └── data.yaml
+
 
 ---
 
@@ -30,6 +41,7 @@ robbery-mask-dataset/
 Install the required packages:
 
 pip install -r requirements.txt
+
 
 ---
 
@@ -41,6 +53,7 @@ from ultralytics import YOLO
 
 model = YOLO("yolo11s.pt")  # pretrained YOLOv11s weights
 model.train(data="data.yaml", epochs=10, imgsz=640)
+
 
 Adjust `epochs` and `imgsz` as needed.
 
@@ -62,6 +75,7 @@ results = model.predict(source="valid/images", conf=0.25, save=True)
 pred_images = glob.glob("runs/detect/predict/*.jpg")
 for img_path in pred_images[:5]:
     display(Image(img_path))
+
 
 ---
 
